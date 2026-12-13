@@ -1,4 +1,5 @@
 """Kalkulator Interaktif CLI — Proyek Akhir Praktikum Git & GitHub."""
+from operasi import tambah, kurang
 
 
 def tampilkan_menu():
@@ -18,7 +19,14 @@ def main():
         if pilihan == "0":
             print("Terima kasih telah menggunakan Kalkulator Interaktif.")
             break
-        print("Pilihan belum tersedia atau tidak dikenal.")
+        if pilihan in ("1", "2"):
+            a = float(input("Angka pertama: "))
+            b = float(input("Angka kedua: "))
+            hasil = tambah(a, b) if pilihan == "1" else kurang(a, b)
+            simbol = "+" if pilihan == "1" else "-"
+            print(f"Hasil: {a} {simbol} {b} = {hasil}")
+        else:
+            print("Pilihan belum tersedia atau tidak dikenal.")
 
 
 if __name__ == "__main__":
