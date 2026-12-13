@@ -21,21 +21,35 @@ def tampilkan_menu():
     print("0. Keluar")
 
 
+def tampilkan_riwayat(riwayat):
+    print("\n--- Riwayat Perhitungan ---")
+    if not riwayat:
+        print("Belum ada riwayat perhitungan.")
+        return
+    for idx, catatan in enumerate(riwayat, start=1):
+        print(f"{idx}. {catatan}")
+
+
 def main():
     ops = {"1": ("+", tambah), "2": ("-", kurang), "3": ("*", kali), "4": ("/", bagi)}
+    riwayat = []
     while True:
         tampilkan_menu()
         pilihan = input("Pilih menu: ").strip()
         if pilihan == "0":
             print("Terima kasih telah menggunakan Kalkulator Interaktif.")
             break
-        if pilihan in ops:
+        if pilihan == "5":
+            tampilkan_riwayat(riwayat)
+        elif pilihan in ops:
             simbol, fn = ops[pilihan]
             a = baca_angka("Angka pertama: ")
             b = baca_angka("Angka kedua: ")
             try:
                 hasil = fn(a, b)
-                print(f"Hasil: {a} {simbol} {b} = {hasil}")
+                teks = f"{a} {simbol} {b} = {hasil}"
+                riwayat.append(teks)
+                print(f"Hasil: {teks}")
             except ZeroDivisionError as err:
                 print(f"Error: {err}")
         else:
