@@ -18,7 +18,7 @@ def main():
         if pilihan == "0":
             print("Terima kasih telah menggunakan Kalkulator Interaktif.")
             break
-        print("Fitur sedang dikembangkan.")
+        print("Pilihan belum tersedia atau tidak dikenal.")
 
 
 if __name__ == "__main__":
