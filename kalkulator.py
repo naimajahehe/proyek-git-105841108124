@@ -2,8 +2,17 @@
 from operasi import tambah, kurang, kali, bagi
 
 
+def baca_angka(prompt):
+    while True:
+        teks = input(prompt).strip()
+        try:
+            return float(teks)
+        except ValueError:
+            print("Input tidak valid! Masukkan angka yang benar (mis. 12 atau 3.5).")
+
+
 def tampilkan_menu():
-    print("\n=== Kalkulator Interaktif (4 Operasi Dasar) ===")
+    print("\n=== Kalkulator Interaktif ===")
     print("1. Tambah (+)")
     print("2. Kurang (-)")
     print("3. Kali (*)")
@@ -22,8 +31,8 @@ def main():
             break
         if pilihan in ops:
             simbol, fn = ops[pilihan]
-            a = float(input("Angka pertama: "))
-            b = float(input("Angka kedua: "))
+            a = baca_angka("Angka pertama: ")
+            b = baca_angka("Angka kedua: ")
             try:
                 hasil = fn(a, b)
                 print(f"Hasil: {a} {simbol} {b} = {hasil}")
